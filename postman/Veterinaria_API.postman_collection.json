@@ -1,0 +1,310 @@
+{
+  "info": {
+    "name": "Veterinaria API",
+    "description": "Backend de inventario veterinario (Express + Prisma + MySQL).\n\n**Base URL:** `{{baseUrl}}` (por defecto http://localhost:3000)\n\nSi corres la API en Docker: `docker run -p 3000:3000 ...` usa la misma URL.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health",
+            "description": "Comprueba que el servidor responde."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "List categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/categories",
+            "description": "Lista todas las categorías."
+          }
+        },
+        {
+          "name": "Get category by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/categories/1",
+            "description": "Obtiene una categoría por ID. Cambia 1 por un ID existente."
+          }
+        },
+        {
+          "name": "Create category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Medicamentos\",\n  \"description\": \"Productos farmacéuticos\"\n}"
+            },
+            "url": "{{baseUrl}}/categories",
+            "description": "Crea una categoría. Solo `name` es obligatorio."
+          }
+        },
+        {
+          "name": "Update category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Medicamentos actualizado\",\n  \"description\": \"Descripción actualizada\"\n}"
+            },
+            "url": "{{baseUrl}}/categories/1",
+            "description": "Actualiza una categoría. Cambia 1 por el ID a actualizar."
+          }
+        },
+        {
+          "name": "Delete category",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/categories/1",
+            "description": "Elimina una categoría. Cambia 1 por el ID a eliminar."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?categoryId=",
+              "host": ["{{baseUrl}}"],
+              "path": ["products"],
+              "query": [
+                {
+                  "key": "categoryId",
+                  "value": "",
+                  "description": "Opcional: filtrar por categoría"
+                }
+              ]
+            },
+            "description": "Lista productos. Opcional: ?categoryId=1"
+          }
+        },
+        {
+          "name": "Get product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/products/1",
+            "description": "Un producto con categoría y últimos movimientos. Cambia 1 por el ID."
+          }
+        },
+        {
+          "name": "Create product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Antipulgas X\",\n  \"sku\": \"SKU-001\",\n  \"description\": \"Antiparasitario\",\n  \"species\": \"Perros\",\n  \"batch\": \"Lote-2025\",\n  \"expiryDate\": \"2026-12-31\",\n  \"price\": 25.50,\n  \"stock\": 100,\n  \"categoryId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/products",
+            "description": "Crea un producto. Obligatorios: name, price, stock. categoryId opcional. expiryDate en ISO (ej. 2026-12-31)."
+          }
+        },
+        {
+          "name": "Update product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Antipulgas X actualizado\",\n  \"price\": 26.00,\n  \"categoryId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/products/1",
+            "description": "Actualiza producto. No se puede cambiar stock (usar movimientos). Cambia 1 por el ID."
+          }
+        },
+        {
+          "name": "Delete product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/products/1",
+            "description": "Elimina un producto. Cambia 1 por el ID."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Movements",
+      "item": [
+        {
+          "name": "List movements",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/movements?productId=&type=",
+              "host": ["{{baseUrl}}"],
+              "path": ["movements"],
+              "query": [
+                {
+                  "key": "productId",
+                  "value": "",
+                  "description": "Opcional: filtrar por producto"
+                },
+                {
+                  "key": "type",
+                  "value": "",
+                  "description": "Opcional: ENTRY, EXIT, ADJUSTMENT"
+                }
+              ]
+            },
+            "description": "Lista movimientos. Opcionales: productId, type"
+          }
+        },
+        {
+          "name": "Get movement by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/movements/1",
+            "description": "Un movimiento por ID. Cambia 1 por el ID."
+          }
+        },
+        {
+          "name": "Create movement ENTRY",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 1,\n  \"type\": \"ENTRY\",\n  \"quantity\": 10,\n  \"note\": \"Ingreso manual\",\n  \"reference\": \"REF-001\"\n}"
+            },
+            "url": "{{baseUrl}}/movements",
+            "description": "Crea entrada de stock. productId, type, quantity obligatorios. quantity > 0."
+          }
+        },
+        {
+          "name": "Create movement EXIT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 1,\n  \"type\": \"EXIT\",\n  \"quantity\": 5,\n  \"note\": \"Venta\"\n}"
+            },
+            "url": "{{baseUrl}}/movements",
+            "description": "Crea salida de stock. Comprueba stock suficiente."
+          }
+        },
+        {
+          "name": "Create movement ADJUSTMENT",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 1,\n  \"type\": \"ADJUSTMENT\",\n  \"quantity\": -2,\n  \"note\": \"Ajuste por inventario\"\n}"
+            },
+            "url": "{{baseUrl}}/movements",
+            "description": "Ajuste de inventario. quantity puede ser positivo o negativo (no cero)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Entry Invoices",
+      "item": [
+        {
+          "name": "List entry invoices",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/entry-invoices",
+            "description": "Lista facturas de entrada con ítems."
+          }
+        },
+        {
+          "name": "Get entry invoice by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/entry-invoices/1",
+            "description": "Una factura con ítems y movimientos. Cambia 1 por el ID."
+          }
+        },
+        {
+          "name": "Create entry invoice",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"FAC-2025-001\",\n  \"supplierName\": \"Proveedor Vet S.A.\",\n  \"invoiceDate\": \"2025-02-13\",\n  \"note\": \"Pedido mensual\",\n  \"items\": [\n    { \"productId\": 1, \"quantity\": 20, \"unitPrice\": 24.00 },\n    { \"productId\": 2, \"quantity\": 15, \"unitPrice\": 10.50 }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/entry-invoices",
+            "description": "Crea factura de entrada. number y items obligatorios. Genera movimientos ENTRY y actualiza stock. productId deben existir."
+          }
+        }
+      ]
+    }
+  ]
+}
